@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Hospitales</title>
+
+<style>
+header, nav, aside{
+    border:2px solid rgb(0, 4, 8);
+}
+
+header{
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 10px;
+}
+
+nav ul li {
+    border: 1px solid rgb(0, 0, 0);
+    margin: 6px;
+    padding: 6px 15px;
+    border-radius: 0 8px;
+    box-shadow: 4px 4px 10px rgb(231, 75, 245);
+    cursor: pointer;
+}
+
+nav ul li:hover {
+    background-color: rgb(255, 113, 255);
+}
+
+nav ul .irventas {
+    margin-left: auto;
+    text-decoration: none;
+    color: black;
+}
+
+
+#contenido{
+    border: 2px solid rgb(0, 0, 0);
+    min-height: 200px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>SISTEMA DE HOSPITALES</header>
+
+<nav>
+<ul>
+    <li onclick="cargar('doctores.html')">Doctores</li>
+    <li onclick="cargar('enfermeros.html')">Enfermeros</li>
+    <li class="irventas">
+        <a href="indexv.html">Ir a Ventas</a>
+    </li>
+</ul>
+</nav>
+
+<section>
+<aside id="contenido">
+    <h1>Bienvenido al sistema de Hospitales</h1>
+</aside>
+</section>
+
+<script>
+        function cargar(url){
+            fetch(url)
+            .then(res => res.text())
+            .then(texto => {
+                document.getElementById("contenido").innerHTML = texto;
+            })
+            .catch(error => {
+                document.getElementById("contenido").innerHTML = "Error al cargar contenido.";
+                console.error(error);
+            });
+        }
+
+</script>
+
+</body>
+</html>
